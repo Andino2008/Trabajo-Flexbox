@@ -1,0 +1,144 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Impact", "Arial Black", Arial, sans-serif;
+    background-color: #000000; 
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    /* REEMPLAZO STRICTO: Eliminé 'gap' porque no está en el PDF. 
+       Usamos margin-bottom en los elementos para separar las filas. */
+    text-align: center;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+header, nav, main, section, article, aside, footer {
+    border-radius: 0px;
+    border: 4px solid #ffffff;
+}
+
+header {
+    background-color: #ff0000;
+    color: #ffffff;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    border-color: #ffff00;
+    margin-bottom: 15px; /* Separación manual en vez de gap */
+}
+
+nav {
+    background-color: #ffff00;
+    color: #000000;
+    padding: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    border-color: #ff0000;
+    margin-bottom: 15px;
+}
+
+main {
+    background-color: #000000;
+    display: flex;
+    justify-content: space-between; /* Punto 9: Repartir el espacio libre */
+    border: none; 
+    margin-bottom: 15px;
+}
+
+.main-content {
+    background-color: #660000;
+    padding: 15px;
+    flex-basis: 73%; /* Punto 11: Tamaño inicial. Dejamos un poco de espacio para que 'justify-content' separe del aside */
+    display: flex;
+    flex-wrap: wrap; /* Punto 8: Permite saltar a nuevas filas */
+    justify-content: space-between; /* Punto 9: Reparte el espacio entre los articles */
+    align-content: flex-start;
+    border: 4px solid #ffff00;
+}
+
+aside {
+    background-color: #0000cc;
+    color: #ffffff;
+    flex-basis: 25%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    border-color: #ffffff;
+}
+
+article {
+    background-color: #ff0000;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    text-shadow: 2px 2px 0px #000000;
+}
+
+/* Artículos que ocupan toda la fila en la sección principal */
+.main-content > .article-large {
+    flex-basis: 100%;
+    min-height: 120px;
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+/* Artículos que se dividen en dos columnas */
+.main-content > .row-2-item {
+    flex-basis: 48%; /* Al sumar 96%, 'justify-content: space-between' mete el 4% libre en el medio */
+    min-height: 80px;
+    margin-bottom: 15px;
+}
+
+/* Secciones internas (anidadas) */
+.main-content > .inner-section {
+    background-color: #000000;
+    flex-basis: 100%;
+    display: flex;
+    justify-content: space-between; /* Separación estricta usando flexbox */
+    padding: 15px;
+    border: 3px solid #ffffff;
+    margin-bottom: 15px;
+}
+
+/* Quitamos el margen del último elemento para que quede prolijo abajo */
+.main-content > .inner-section.row-1 {
+    margin-bottom: 0;
+}
+
+.inner-section.row-3 article {
+    flex-basis: 31%; /* 3 artículos ocupan 93%. El 7% libre es repartido por 'justify-content' */
+    min-height: 80px;
+}
+
+.inner-section.row-1 article {
+    flex-basis: 100%;
+    min-height: 80px;
+    background-color: #ffff00;
+    color: #000000;
+    text-shadow: none;
+    border-color: #ff0000;
+}
+
+footer {
+    background-color: #ff0000;
+    color: #ffffff;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    border-color: #ffff00;
+}
